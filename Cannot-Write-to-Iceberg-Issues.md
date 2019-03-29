@@ -40,3 +40,11 @@ Error Log says -
 ### Solution
 ???
 Hmm... Looks like spark+parquet is created schema using catalyst in alphabetical order, throwing iceberg off.
+Spark Javadoc states there is no guarantee of order.
+Got around this by creating data in the form of Dataset<Row> and supplying a schema in StructType.
+
+
+## ERROR during Iceberg write - java.lang.NoClassDefFoundError: Could not initialize class org.apache.iceberg.avro.TypeToSchema
+
+TBD
+
