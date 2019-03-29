@@ -44,7 +44,13 @@ Spark Javadoc states there is no guarantee of order.
 Got around this by creating data in the form of Dataset<Row> and supplying a schema in StructType.
 
 
-## ERROR during Iceberg write - java.lang.NoClassDefFoundError: Could not initialize class org.apache.iceberg.avro.TypeToSchema
+## ERROR during Iceberg write - java.lang.NoClassDefFoundError: 
+Could not initialize class org.apache.iceberg.avro.TypeToSchema
 
-TBD
+checking logs shows -
+> Caused by: java.lang.ClassNotFoundException: org.apache.avro.LogicalTypes
+> 	at java.net.URLClassLoader.findClass(URLClassLoader.java:382)
+> 	at java.lang.ClassLoader.loadClass(ClassLoader.java:424)
+> 	at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:349)
+> 	at java.lang.ClassLoader.loadClass(ClassLoader.java:357)
 
