@@ -58,4 +58,8 @@ checking logs shows -
 Looks like it is resolved in 
 https://issues.apache.org/jira/browse/SPARK-24771
 So Avro can be upgraded to 1.8.2 , as avro 1.7.7 which was implicitly linked does not have this class.
+Also see https://github.com/apache/incubator-hudi/issues/517
+
+_Upgrading Avro to 1.8.2_ resolved the above classNotFound error.
+
 
