@@ -54,3 +54,8 @@ checking logs shows -
 > 	at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:349)
 > 	at java.lang.ClassLoader.loadClass(ClassLoader.java:357)
 
+### Solution
+Looks like it is resolved in 
+https://issues.apache.org/jira/browse/SPARK-24771
+So Avro can be upgraded to 1.8.2 , as avro 1.7.7 which was implicitly linked does not have this class.
+
