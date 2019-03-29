@@ -1,0 +1,40 @@
+## dataframe incompatible with Iceberg schema
+### Problem Statement
+> Exception in thread "main" java.lang.IllegalArgumentException: Cannot write incompatible dataframe to table with schema:
+
+> table {
+>   1: id: required string
+>   2: company_type: optional string
+>   3: name: optional string
+>   4: website: optional string
+>   5: date_created: optional long
+>   6: date_updated: optional long
+> }
+
+Error Log says -
+> Saving same Data in Iceberg ........
+
+> Exception in thread "main" java.lang.IllegalArgumentException: Cannot write incompatible dataframe to table with schema:
+>
+> table {
+>   1: id: required string
+>   2: company_type: optional string
+>   3: name: optional string
+>   4: website: optional string
+>   5: date_created: optional long
+>   6: date_updated: optional long
+> }
+> 
+> Problems:
+> * id should be required, but is optional
+> * company_type is out of order, before id
+> * date_created is out of order, before website
+> 	at org.apache.iceberg.spark.source.IcebergSource.createWriter(IcebergSource.java:83)
+> 	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:256)
+> 	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:228)
+> 	at com.masterchief.App.saveInIceberg(App.java:82)
+> 	at com.masterchief.App.main(App.java:54)
+
+***
+### Solution
+???
