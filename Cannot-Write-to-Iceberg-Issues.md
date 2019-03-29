@@ -38,3 +38,4 @@ Error Log says -
 ***
 ### Solution
 ???
+Hmm... Looks like spark+parquet is created schema using catalyst in alphabetical order, throwing iceberg off.
