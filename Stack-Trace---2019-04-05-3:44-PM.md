@@ -3,6 +3,7 @@
 2019-04-05 15:31:55,224 INFO main org.apache.iceberg.TableScan - Scanning table s3a://tahoe-dev-today/ snapshot 7179336048327305337 created at 2019-04-05 15:30:46.616 with filter true
 
 
+
 org.apache.iceberg.exceptions.RuntimeIOException: Failed to get status for file: s3a://tahoe-dev-today/data/company_type=test-2/00000-0-b1255a21-99f3-4005-9b29-999bf1862e34.parquet
 	at org.apache.iceberg.hadoop.HadoopInputFile.lazyStat(HadoopInputFile.java:108)
 	at org.apache.iceberg.hadoop.HadoopInputFile.getStat(HadoopInputFile.java:136)
@@ -35,7 +36,8 @@ org.apache.iceberg.exceptions.RuntimeIOException: Failed to get status for file:
 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
 	at java.lang.Thread.run(Thread.java:748)
-Caused by: java.io.InterruptedIOException: getFileStatus on s3a://tahoe-dev-today/data/company_type=test-2/00000-0-b1255a21-99f3-4005-9b29-999bf1862e34.parquet: com.amazonaws.SdkClientException: Unable to execute HTTP request: Timeout waiting for connection from pool
+
+Caused by: java.io.InterruptedIOException: getFileStatus on s3a://tahoe-dev-today/data/company_type=test-2/00000-0-b1255a21-99f3-4005-9b29-999bf1862e34.parquet: com.amazonaws.SdkClientException: **Unable to execute HTTP request: Timeout waiting for connection from pool**
 	at org.apache.hadoop.fs.s3a.S3AUtils.translateException(S3AUtils.java:141)
 	at org.apache.hadoop.fs.s3a.S3AUtils.translateException(S3AUtils.java:117)
 	at org.apache.hadoop.fs.s3a.S3AFileSystem.s3GetFileStatus(S3AFileSystem.java:1844)
@@ -58,7 +60,8 @@ Caused by: com.amazonaws.SdkClientException: Unable to execute HTTP request: Tim
 	at org.apache.hadoop.fs.s3a.S3AFileSystem.getObjectMetadata(S3AFileSystem.java:1038)
 	at org.apache.hadoop.fs.s3a.S3AFileSystem.s3GetFileStatus(S3AFileSystem.java:1826)
 	... 33 more
-Caused by: com.amazonaws.thirdparty.apache.http.conn.ConnectionPoolTimeoutException: Timeout waiting for connection from pool
+
+Caused by: com.amazonaws.thirdparty.apache.http.conn.ConnectionPoolTimeoutException: **Timeout waiting for connection from pool**
 	at com.amazonaws.thirdparty.apache.http.impl.conn.PoolingHttpClientConnectionManager.leaseConnection(PoolingHttpClientConnectionManager.java:286)
 	at com.amazonaws.thirdparty.apache.http.impl.conn.PoolingHttpClientConnectionManager$1.get(PoolingHttpClientConnectionManager.java:263)
 	at sun.reflect.GeneratedMethodAccessor11.invoke(Unknown Source)
@@ -75,5 +78,7 @@ Caused by: com.amazonaws.thirdparty.apache.http.conn.ConnectionPoolTimeoutExcept
 	at com.amazonaws.http.AmazonHttpClient$RequestExecutor.executeOneRequest(AmazonHttpClient.java:1235)
 	at com.amazonaws.http.AmazonHttpClient$RequestExecutor.executeHelper(AmazonHttpClient.java:1055)
 	... 44 more
+
 2019-04-05 15:37:53,842 ERROR task-result-getter-3 org.apache.spark.scheduler.TaskSetManager - Task 0 in stage 1.0 failed 1 times; aborting job
+
 2019-04-05 15:37:53,870 INFO pool-2-thread-1 org.spark_project.jetty.server.AbstractConnector - Stopped Spark@25e8e59{HTTP/1.1,[http/1.1]}{0.0.0.0:4040}
