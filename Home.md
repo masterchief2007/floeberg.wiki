@@ -15,6 +15,7 @@ in the following format-
   
 
 `awskey=YOUR_KEY`
+
 `awssecret=YOUR_SECRET`
 
 `s3.test.bucket.uri=s3a://bucket-name/`
