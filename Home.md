@@ -11,13 +11,12 @@ Apache Parquet.
 /etc/mw/api_override.properties .  - Use this file to set the AWS KEY and SECRET
 in the following format-
 
-awsenv=Development
+`awsenv=Development`
   
--- Access key ID,Secret access key
 
-awskey=YOUR_KEY
+`awskey=YOUR_KEY`
 
-awssecret=YOUR_SECRET
+`awssecret=YOUR_SECRET`
 
 
 
