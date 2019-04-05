@@ -4,7 +4,7 @@ Traced it to AvroIterable not closing FileStream while getting Metadata from S3.
 
 Looks like it is fixed in the next one [commit/3b0c2cc](https://github.com/apache/incubator-iceberg/commit/3b0c2cc83ac2b99c839f7aac0b640ea518969443) . Going to use [commit - d477de3]
 
-**Update**-  It is not fixed by 3b0c2cc. :-(
+**Update**-  It is not fixed by 3b0c2cc. :-( [Stack Trace](https://github.com/masterchief2007/floeberg/wiki/Stack-Trace---2019-04-05-3:44-PM#stack-trace-using-build-d477de3dirty)
 
 ### Stack Trace
 
