@@ -13,8 +13,10 @@ in the following format-
 
 awsenv=Development
   
-# Access key ID,Secret access key
+-- Access key ID,Secret access key
+
 awskey=YOUR_KEY
+
 awssecret=YOUR_SECRET
 
 
